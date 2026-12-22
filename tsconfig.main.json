@@ -1,1 +1,0 @@
-{"compilerOptions":{"target":"ES2022","module":"CommonJS","moduleResolution":"node","strict":true,"esModuleInterop":true,"skipLibCheck":true,"outDir":"dist-main","rootDir":"src","types":["node"]},"include":["src/main","src/core"]}

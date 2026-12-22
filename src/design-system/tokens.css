@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #FFFFFF;
+  --sidebar: #F6F7F8;
+  --titlebar: #F9F9FA;
+  --surface: #FAFBFC;
+
+  --text-primary: #282B30;
+  --text-secondary: #686E76;
+  --text-tertiary: #858B93;
+
+  --accent: #42678D;
+  --accent-hover: #385F8A;
+  --accent-soft: #E5EAF0;
+
+  --success: #658879;
+  --warning: #A98249;
+  --danger: #B34B3B;
+
+  --border: #E9EAEC;
+  --divider: #EFF0F2;
+  --hover: #F7F8FA;
+
+  --bar-skill: #42678D;
+  --bar-mcp: #7B98B5;
+  --bar-other: #C4C9D0;
+  --bar-track: #EFF0F2;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --focus-ring: rgba(66, 103, 141, 0.42);
+}
+
+.dark {
+  --background: #16181B;
+  --sidebar: #1C1F23;
+  --titlebar: #1A1D21;
+  --surface: #202429;
+
+  --text-primary: #E8EAEE;
+  --text-secondary: #A6ACB6;
+  --text-tertiary: #8C939F;
+
+  --accent: #6E95BC;
+  --accent-hover: #82A6CA;
+  --accent-soft: rgba(110, 149, 188, 0.16);
+
+  --success: #7DA694;
+  --warning: #C9A265;
+  --danger: #D96B5A;
+
+  --border: #2B2F36;
+  --divider: #24282E;
+  --hover: #252930;
+
+  --bar-skill: #6E95BC;
+  --bar-mcp: #95B2CE;
+  --bar-other: #4B525C;
+  --bar-track: #252930;
+
+  --focus-ring: rgba(110, 149, 188, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+textarea,
+pre,
+code,
+.selectable {
+  user-select: text;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-tertiary) 35%, transparent);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-secondary) 55%, transparent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Instant, subtle <= 80ms view fade */
+@keyframes kuraFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kura-view-enter {
+  animation: kuraFadeIn 75ms ease-out;
+}
+
+/* Light physical switch thumb */
+.kura-switch-thumb {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 120ms ease;
+}
+
+/* Skeleton shimmer */
+@keyframes kuraPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.kura-skeleton {
+  background: var(--divider);
+  border-radius: var(--radius-sm);
+  animation: kuraPulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
