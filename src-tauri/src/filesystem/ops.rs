@@ -211,7 +211,8 @@ pub fn safe_remove_link(link_path: &Path, expected_target: Option<&Path>) -> Res
         #[cfg(windows)]
         {
             if junction::exists(link_path).unwrap_or(false) {
-                return junction::delete(link_path);
+                junction::delete(link_path)?;
+                return fs::remove_dir(link_path);
             }
             if meta.is_dir() {
                 fs::remove_dir(link_path).or_else(|_| fs::remove_file(link_path))
@@ -406,8 +407,8 @@ pub fn tree_info(root: &Path) -> Result<TreeInfo> {
             }
             if is_reparse_or_symlink(&full) {
                 nested_links.push(r.clone());
-                let raw = fs::read_link(&full)
-                    .map(|p| p.to_string_lossy().to_string())
+                let raw = read_link_resolved(&full)
+                    .map(|p| normalize_path(&p.to_string_lossy()))
                     .unwrap_or_default();
                 hasher.update(b"L\0");
                 hasher.update(r.as_bytes());
@@ -489,7 +490,7 @@ pub fn copy_tree(src: &Path, dst: &Path) -> Result<()> {
             continue;
         };
         if is_reparse_or_symlink(&s) {
-            if let Ok(raw) = fs::read_link(&s) {
+            if let Some(raw) = read_link_resolved(&s) {
                 #[cfg(windows)]
                 let _ = junction::create(&raw, &d);
                 #[cfg(not(windows))]
